@@ -1,0 +1,199 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MetroLight</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #78996e;
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: #214d24;
+      padding: 15px 40px;
+    }
+
+    .logo {
+      font-size: 35px;
+      font-weight: bold;
+      color: #f8e16c;
+      font-family: 'Georgia', serif;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #fff;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+   .navbar2{
+      display: flex;
+      gap: 30px;
+    }
+
+    .navbar2 a {
+      text-decoration: none;
+      color: #fff;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .container {
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .feed {
+      background: #f3e5c0;
+      border-radius: 12px;
+      padding: 20px;
+      width: 600px;
+      box-shadow: 0px 4px 8px rgba(0,0,0,0.2);
+    }
+
+    .feed h2 {
+      text-align: center;
+      color: #183d18;
+      font-family: Georgia, serif;
+    }
+
+    .feed p {
+      text-align: center;
+      font-size: 14px;
+      margin-bottom: 15px;
+    }
+
+    .post-box {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 20px;
+    }
+
+    .post-box textarea {
+      resize: none;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      outline: none;
+      height: 80px;
+      font-size: 14px;
+    }
+
+    .post-box button {
+      margin-top: 10px;
+      padding: 10px;
+      background: #183d18;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .post-box button:hover {
+      background: #276221;
+    }
+
+    .post {
+      background: white;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: flex-start;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #ccc;
+      margin-right: 10px;
+    }
+
+    .post-content {
+      flex: 1;
+    }
+
+    .left img {
+      width: 320px;
+      border-radius: 10px;
+    }
+    .right img {
+      width: 390px;
+      border-radius: 10px;
+    }
+
+    
+  </style>
+</head>
+<body>
+  <div class="navbar">
+    <div class="logo">MetroLight</div>
+    <div class="nav-links">
+      <a href="Home.html">Home</a>
+      <a href="About_Us.html">About us</a>
+      <a href="Service.html">Service</a>
+      <a href="Messages.html">Shared Silence</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="left">
+      <img src="crying.png" alt="Girl and Jesus">
+    </div>
+    <div class="right">
+      <img src="hugman.png" alt="Boy and Jesus">
+    </div>
+
+    <div class="feed">
+      <h2>Shared Silence</h2>
+      <p>Here are letters of others who also are struggling, you are not alone.</p>
+
+      <div class="post-box">
+        <textarea id="postInput" placeholder="Write something..."></textarea>
+        <button onclick="addPost()">Post</button>
+      </div>
+
+      <div id="feedPosts"></div>
+    </div>
+  </div>
+
+  <script>
+    function addPost() {
+      const postInput = document.getElementById("postInput");
+      const feedPosts = document.getElementById("feedPosts");
+
+      if (postInput.value.trim() === "") return;
+
+      // Create post element
+      const post = document.createElement("div");
+      post.className = "post";
+
+      post.innerHTML = `
+        <div class="avatar"></div>
+        <div class="post-content">
+          <p>${postInput.value}</p>
+        </div>
+      `;
+
+      feedPosts.prepend(post);
+
+      postInput.value = " ";
+    }
+  </script>
+</body>
+</html>
